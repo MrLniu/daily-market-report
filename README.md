@@ -42,14 +42,8 @@ Gmail 需要开启两步验证后，创建 App Password。
 
 ## 时间说明
 
-GitHub Actions 的定时器使用 UTC，没有原生时区支持。当前 workflow 同时设置了夏令时和冬令时两个时间：
-
-```yaml
-cron: "30 21 * * 1-5"
-cron: "30 22 * * 1-5"
-```
-
-脚本会在定时运行时检查多伦多本地时间，只在 17 点这个小时真正生成和发送报告，避免夏令时/冬令时重复发送。
+当前 GitHub Actions 只保留手动运行入口，没有启用云端定时。  
+如果以后要重新改成云端每天自动运行，可以在 `.github/workflows/daily-market-report.yml` 里重新加入 `schedule`。
 
 ## 手动运行
 

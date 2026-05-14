@@ -1,13 +1,6 @@
 name: Daily Market Report
 
 on:
-  schedule:
-    # GitHub Actions uses UTC and has no native timezone support.
-    # 21:30 UTC covers 17:30 Toronto during daylight saving time.
-    - cron: "30 21 * * 1-5"
-    # 22:30 UTC covers 17:30 Toronto during standard time.
-    # The Python script skips the extra run when Toronto local time is not in the 17:00 hour.
-    - cron: "30 22 * * 1-5"
   workflow_dispatch:
     inputs:
       report_date:
