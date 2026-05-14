@@ -40,7 +40,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TO_EMAIL: ${{ secrets.TO_EMAIL }}
-          REPORT_MODEL: ${{ vars.REPORT_MODEL || 'gpt-5.2' }}
+          REPORT_MODEL: ${{ vars.REPORT_MODEL || 'gpt-4.1' }}
           REPORT_DATE: ${{ inputs.report_date }}
           ONLY_RUN_DURING_TORONTO_17: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
         run: python scripts/daily_report.py

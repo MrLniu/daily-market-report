@@ -114,7 +114,7 @@ def build_prompt(report_date: str) -> str:
 
 def generate_report(report_date: str) -> str:
     client = OpenAI(api_key=env("OPENAI_API_KEY", required=True))
-    model = env("REPORT_MODEL", "gpt-5.2")
+    model = env("REPORT_MODEL", "gpt-4.1")
     prompt = build_prompt(report_date)
 
     try:
@@ -124,6 +124,7 @@ def generate_report(report_date: str) -> str:
             tools=[{"type": "web_search_preview"}],
         )
     except Exception as exc:
+        print(f"Web-search report generation failed, retrying without web search: {exc}")
         fallback_prompt = (
             prompt
             + "\n\n注意：本次运行未能启用网页搜索工具，请只使用你能可靠确认的数据；"

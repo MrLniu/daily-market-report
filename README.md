@@ -29,7 +29,7 @@
 
 | Variable | 默认值 |
 |---|---|
-| `REPORT_MODEL` | `gpt-5.2` |
+| `REPORT_MODEL` | `gpt-4.1` |
 
 ## Gmail 应用专用密码
 
